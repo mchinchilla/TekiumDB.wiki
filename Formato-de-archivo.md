@@ -3,7 +3,7 @@
 # Formato de archivo
 
 > [!WARNING]
-> El formato **no es estable** hasta la primera versión publicada. Esta página describe la versión de formato **2**. Todos los enteros son **little-endian**, escritos con `BinaryPrimitives`; los UUID son big-endian.
+> El formato **no es estable** todavía: puede cambiar entre versiones `0.1.x`. Esta página describe la versión de formato **2**. Todos los enteros son **little-endian**, escritos con `BinaryPrimitives`; los UUID son big-endian.
 
 Un archivo `.tkdb` es una secuencia de páginas de tamaño fijo (4, 8, 16 o 32 KiB, elegido al crearlo). La página `n` empieza en el byte `n × pageSize`.
 

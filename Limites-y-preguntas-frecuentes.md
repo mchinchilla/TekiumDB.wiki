@@ -6,7 +6,7 @@
 
 Lo que conviene saber antes de adoptarla:
 
-- **Pre-alpha.** Todavía no hay paquete publicado; **el formato de archivo no es estable** hasta la primera versión publicada.
+- **Pre-alpha.** Los paquetes son `0.1.x` y **el formato de archivo no es estable**: todavía puede cambiar entre versiones.
 - **Un proceso por archivo.** No hay acceso concurrente desde varios procesos.
 - **Un escritor a la vez.** Las escrituras se serializan; muchos commits pequeños y durables son más lentos que en SQLite con WAL.
 - **Los lectores largos hacen crecer el archivo**, y el archivo no se achica solo: se compacta con `tkdb compact`.

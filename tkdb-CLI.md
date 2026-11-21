@@ -4,11 +4,14 @@
 
 `tkdb` is a command-line tool for **closed** `.tkdb` files. It reads without trusting the file — a damaged header copy, a bad root record or an unreadable page is reported, not thrown — and none of its commands changes the file it is given, except `passwd`.
 
-It is not published as a .NET tool yet. Run it from the repository:
+It is a .NET tool, [`TekiumDB.Tool`](https://www.nuget.org/packages/TekiumDB.Tool):
 
 ```bash
-dotnet run --project src/TekiumDB.Cli -- check app.tkdb
+dotnet tool install -g TekiumDB.Tool
+tkdb check app.tkdb
 ```
+
+From the repository: `dotnet run --project src/TekiumDB.Cli -- check app.tkdb`.
 
 ## Commands
 

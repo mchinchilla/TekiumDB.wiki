@@ -9,18 +9,15 @@
 
 ## Paquetes
 
-Todavía no hay paquete NuGet publicado. Mientras no lo haya, se referencian desde la solución los proyectos de [`src/`](https://github.com/mchinchilla/TekiumDB/tree/main/src):
+Los paquetes están en [nuget.org](https://www.nuget.org/packages/TekiumDB). Cada push a `main` publica una `0.1.N` nueva de todos.
 
-```xml
-<ItemGroup>
-  <ProjectReference Include="../TekiumDB/src/TekiumDB.Core/TekiumDB.Core.csproj" />
-  <!-- El generador de código. El paquete lo llevará dentro; una referencia de proyecto no. -->
-  <ProjectReference Include="../TekiumDB/src/TekiumDB.Generators/TekiumDB.Generators.csproj"
-                    OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
-</ItemGroup>
+```bash
+dotnet add package TekiumDB              # el motor y la API tipada
+dotnet add package TekiumDB.Sql          # y los demás que hagan falta
+dotnet tool install -g TekiumDB.Tool     # tkdb
 ```
 
-Así lo referencia [`tests/TekiumDB.AotSmoke`](https://github.com/mchinchilla/TekiumDB/blob/main/tests/TekiumDB.AotSmoke/TekiumDB.AotSmoke.csproj).
+Cualquiera de ellos trae el motor y su generador de código: instalar sólo `TekiumDB.Sql`, por ejemplo, alcanza para declarar tipos con `[TkTable]`.
 
 | Paquete | Para qué |
 | --- | --- |
@@ -36,8 +33,23 @@ Así lo referencia [`tests/TekiumDB.AotSmoke`](https://github.com/mchinchilla/Te
 
 El núcleo no referencia a ninguno de los otros paquetes: sólo se paga por lo que se agrega.
 
+### Desde el código fuente
+
+Para trabajar contra el código fuente, se referencian desde la solución los proyectos de [`src/`](https://github.com/mchinchilla/TekiumDB/tree/main/src), junto con el generador:
+
+```xml
+<ItemGroup>
+  <ProjectReference Include="../TekiumDB/src/TekiumDB.Core/TekiumDB.Core.csproj" />
+  <!-- El generador de código: los paquetes lo llevan dentro; una referencia de proyecto no. -->
+  <ProjectReference Include="../TekiumDB/src/TekiumDB.Generators/TekiumDB.Generators.csproj"
+                    OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+</ItemGroup>
+```
+
+Así lo referencia [`tests/TekiumDB.AotSmoke`](https://github.com/mchinchilla/TekiumDB/blob/main/tests/TekiumDB.AotSmoke/TekiumDB.AotSmoke.csproj).
+
 > [!IMPORTANT]
-> Sin la referencia al generador, una clase marcada con `[TkTable]` no recibe serializador y `db.Table<T>()` no compila para ella. Una clase de tabla también tiene que ser `partial` (error `TK0001`).
+> Con referencias de proyecto, la referencia al generador es obligatoria: sin ella una clase marcada con `[TkTable]` no recibe serializador y `db.Table<T>()` no compila para ella. En cualquier caso, una clase de tabla tiene que ser `partial` (error `TK0001`).
 
 ## La primera base
 

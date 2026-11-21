@@ -9,18 +9,15 @@
 
 ## Packages
 
-There is no published NuGet package yet. Until there is, reference the projects under [`src/`](https://github.com/mchinchilla/TekiumDB/tree/main/src) from your solution:
+The packages are on [nuget.org](https://www.nuget.org/packages/TekiumDB). Every push to `main` publishes a new `0.1.N` of all of them.
 
-```xml
-<ItemGroup>
-  <ProjectReference Include="../TekiumDB/src/TekiumDB.Core/TekiumDB.Core.csproj" />
-  <!-- The source generator. The package will carry it inside; a project reference does not. -->
-  <ProjectReference Include="../TekiumDB/src/TekiumDB.Generators/TekiumDB.Generators.csproj"
-                    OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
-</ItemGroup>
+```bash
+dotnet add package TekiumDB              # the engine and the typed API
+dotnet add package TekiumDB.Sql          # and whichever others you need
+dotnet tool install -g TekiumDB.Tool     # tkdb
 ```
 
-This is how [`tests/TekiumDB.AotSmoke`](https://github.com/mchinchilla/TekiumDB/blob/main/tests/TekiumDB.AotSmoke/TekiumDB.AotSmoke.csproj) references it.
+Any of them brings the engine and its source generator: installing only `TekiumDB.Sql`, for example, is enough to declare `[TkTable]` types.
 
 | Package | What for |
 | --- | --- |
@@ -36,8 +33,23 @@ This is how [`tests/TekiumDB.AotSmoke`](https://github.com/mchinchilla/TekiumDB/
 
 The core references none of the other packages: you pay only for what you add.
 
+### From source
+
+To work against the source instead, reference the projects under [`src/`](https://github.com/mchinchilla/TekiumDB/tree/main/src) from your solution, together with the generator:
+
+```xml
+<ItemGroup>
+  <ProjectReference Include="../TekiumDB/src/TekiumDB.Core/TekiumDB.Core.csproj" />
+  <!-- The source generator: the packages carry it inside; a project reference does not. -->
+  <ProjectReference Include="../TekiumDB/src/TekiumDB.Generators/TekiumDB.Generators.csproj"
+                    OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+</ItemGroup>
+```
+
+This is how [`tests/TekiumDB.AotSmoke`](https://github.com/mchinchilla/TekiumDB/blob/main/tests/TekiumDB.AotSmoke/TekiumDB.AotSmoke.csproj) references it.
+
 > [!IMPORTANT]
-> Without the generator reference, a class marked `[TkTable]` gets no serializer and `db.Table<T>()` does not compile for it. A table class must also be `partial` (error `TK0001`).
+> With project references, the generator reference is required: without it a class marked `[TkTable]` gets no serializer and `db.Table<T>()` does not compile for it. Either way, a table class must be `partial` (error `TK0001`).
 
 ## Your first database
 

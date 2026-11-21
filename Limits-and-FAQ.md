@@ -6,7 +6,7 @@
 
 What is worth knowing before adopting it:
 
-- **Pre-alpha.** No published package yet; **the file format is not stable** until the first published version.
+- **Pre-alpha.** The packages are `0.1.x`, and **the file format is not stable**: it may still change between versions.
 - **One process per file.** There is no concurrent access from several processes.
 - **One writer at a time.** Writes are serialized; many small durable commits are slower than in SQLite with WAL.
 - **Long-lived readers make the file grow**, and the file does not shrink by itself: compact it with `tkdb compact`.
