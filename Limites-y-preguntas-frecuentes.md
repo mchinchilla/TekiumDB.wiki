@@ -15,7 +15,7 @@ Lo que conviene saber antes de adoptarla:
 - **Sin triggers, vistas materializadas, replicación ni borrado en cascada.** En su lugar: restricciones declarativas, índices sobre expresiones y el change feed.
 - **El índice vectorial** no recupera el espacio de los vectores borrados hasta eliminarlo, y no se consulta desde SQL.
 - **El proveedor de Entity Framework Core es sólo asíncrono.** Sus claves foráneas impiden pero nunca borran en cascada; las claves son de una columna.
-- **Plataformas:** verificado en macOS (arm64) y Linux (arm64). Windows no se ha verificado.
+- **Plataformas:** verificado en Windows, macOS (arm64) y Linux (arm64).
 
 Ver también los [límites de tamaño](Referencia#límites-de-tamaño).
 

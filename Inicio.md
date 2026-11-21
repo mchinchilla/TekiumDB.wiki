@@ -7,7 +7,7 @@
 TekiumDB guarda todo en un único archivo `.tkdb` y es código 100 % administrado. Su motor es un B+Tree copy-on-write con MVCC: los lectores nunca bloquean ni esperan, y el commit es atómico sin WAL ni journal. Encima hay tablas tipadas sin reflexión, índices secundarios, restricciones, SQL con proveedor ADO.NET, LINQ, un proveedor de Entity Framework Core, búsqueda vectorial, documentos JSON, change feed, viaje en el tiempo, backup en caliente y herramientas para inspeccionar y reparar archivos.
 
 > [!NOTE]
-> **Pre-alpha.** Los paquetes están en [nuget.org](https://www.nuget.org/packages/TekiumDB) como `0.1.x`, y el formato de archivo todavía puede cambiar entre versiones. Verificado en macOS y Linux (arm64); Windows no se ha verificado.
+> **Pre-alpha.** Los paquetes están en [nuget.org](https://www.nuget.org/packages/TekiumDB) como `0.1.x`, y el formato de archivo todavía puede cambiar entre versiones. Verificado en Windows, macOS y Linux.
 
 ## Por dónde empezar
 

@@ -28,7 +28,7 @@ dotnet test -c Release --filter-method "*for_several_minutes*" --explicit only  
 
 Tests use **xUnit v3 on Microsoft.Testing.Platform**, not VSTest: filters are `--filter-class`, `--filter-method`, etc., not `--filter`.
 
-There is **no CI yet**: changes are verified locally — `dotnet test -c Release` and the AOT smoke test on macOS, and `scripts/test-linux.sh` for Linux. Windows is unverified.
+Every push to `main` runs [`publish.yml`](https://github.com/mchinchilla/TekiumDB/blob/main/.github/workflows/publish.yml): build, tests and the AOT smoke test on Linux, and if they pass, every package goes to nuget.org as `0.1.<run number>`. A published version cannot be deleted, only unlisted. [`ci.yml`](https://github.com/mchinchilla/TekiumDB/blob/main/.github/workflows/ci.yml) runs Windows, macOS and Linux on pull requests. Before closing a phase, changes are also verified locally: `dotnet test -c Release` and the AOT smoke test, and `scripts/test-linux.sh` for Linux.
 
 ## Repository layout
 

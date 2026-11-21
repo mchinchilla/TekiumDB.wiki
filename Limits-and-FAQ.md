@@ -15,7 +15,7 @@ What is worth knowing before adopting it:
 - **No triggers, materialized views, replication or cascading deletes.** Instead: declarative constraints, expression indexes and the change feed.
 - **The vector index** does not recover the space of deleted vectors until it is dropped, and cannot be queried from SQL.
 - **The Entity Framework Core provider is async only.** Its foreign keys refuse but never cascade; keys have one column.
-- **Platforms:** verified on macOS (arm64) and Linux (arm64). Windows has not been verified.
+- **Platforms:** verified on Windows, macOS (arm64) and Linux (arm64).
 
 See also [size limits](Reference#size-limits).
 
