@@ -1,0 +1,2 @@
+TekiumDB · pre-alpha, the file format may change · [Repository](https://github.com/mchinchilla/TekiumDB) · [MIT License](https://github.com/mchinchilla/TekiumDB/blob/main/LICENSE) · [Issues](https://github.com/mchinchilla/TekiumDB/issues)
+<br>TekiumDB · pre-alfa, el formato de archivo puede cambiar · [Repositorio](https://github.com/mchinchilla/TekiumDB) · [Licencia MIT](https://github.com/mchinchilla/TekiumDB/blob/main/LICENSE) · [Issues](https://github.com/mchinchilla/TekiumDB/issues)
