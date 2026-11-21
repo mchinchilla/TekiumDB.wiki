@@ -13,25 +13,26 @@ Todavía no hay paquete NuGet publicado. Mientras no lo haya, se referencian des
 
 ```xml
 <ItemGroup>
-  <ProjectReference Include="../TekiumDB/src/Tekium.Embedded.Core/Tekium.Embedded.Core.csproj" />
+  <ProjectReference Include="../TekiumDB/src/TekiumDB.Core/TekiumDB.Core.csproj" />
   <!-- El generador de código. El paquete lo llevará dentro; una referencia de proyecto no. -->
-  <ProjectReference Include="../TekiumDB/src/Tekium.Embedded.Generators/Tekium.Embedded.Generators.csproj"
+  <ProjectReference Include="../TekiumDB/src/TekiumDB.Generators/TekiumDB.Generators.csproj"
                     OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
 </ItemGroup>
 ```
 
-Así lo referencia [`tests/Tekium.Embedded.AotSmoke`](https://github.com/mchinchilla/TekiumDB/blob/main/tests/Tekium.Embedded.AotSmoke/Tekium.Embedded.AotSmoke.csproj).
+Así lo referencia [`tests/TekiumDB.AotSmoke`](https://github.com/mchinchilla/TekiumDB/blob/main/tests/TekiumDB.AotSmoke/TekiumDB.AotSmoke.csproj).
 
 | Paquete | Para qué |
 | --- | --- |
-| `Tekium.Embedded.Core` | El motor y la API tipada. Sin dependencias en tiempo de ejecución. Incluye el generador de código |
-| `Tekium.Embedded.Sql` | SQL y el proveedor ADO.NET |
-| `Tekium.Embedded.Linq` | Consultas con predicados de C# |
-| `Tekium.Embedded.Vectors` | Búsqueda vectorial (depende de `System.Numerics.Tensors`) |
-| `Tekium.Embedded.EntityFrameworkCore` | Proveedor de Entity Framework Core, sólo asíncrono. El único paquete que no es compatible con Native AOT, porque EF Core no lo es |
-| `Tekium.Embedded.Caching` | `IDistributedCache` en un archivo local |
-| `Tekium.Embedded.DataProtection` | Las claves de Data Protection de ASP.NET Core en la base |
-| `Tekium.Embedded.HealthChecks` | El estado de la base en los health checks de la aplicación |
+| `TekiumDB` | El motor y la API tipada. Incluye el generador de código. Su única dependencia es `System.IO.Hashing` |
+| `TekiumDB.Sql` | SQL y el proveedor ADO.NET |
+| `TekiumDB.Linq` | Consultas con predicados de C# |
+| `TekiumDB.Vectors` | Búsqueda vectorial (depende de `System.Numerics.Tensors`) |
+| `TekiumDB.EntityFrameworkCore` | Proveedor de Entity Framework Core, sólo asíncrono. El único paquete que no es compatible con Native AOT, porque EF Core no lo es |
+| `TekiumDB.Caching` | `IDistributedCache` en un archivo local |
+| `TekiumDB.DataProtection` | Las claves de Data Protection de ASP.NET Core en la base |
+| `TekiumDB.HealthChecks` | El estado de la base en los health checks de la aplicación |
+| `TekiumDB.Tool` | `tkdb`, la herramienta de línea de comandos: `dotnet tool install -g TekiumDB.Tool` |
 
 El núcleo no referencia a ninguno de los otros paquetes: sólo se paga por lo que se agrega.
 
@@ -41,7 +42,7 @@ El núcleo no referencia a ninguno de los otros paquetes: sólo se paga por lo q
 ## La primera base
 
 ```csharp
-using Tekium.Embedded;
+using TekiumDB;
 
 [TkTable("documents")]
 public sealed partial class Document

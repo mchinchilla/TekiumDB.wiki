@@ -15,8 +15,8 @@ dotnet test --filter-class "*BTreePropertyTests"          # one class
 dotnet test --filter-method "*Some_test_name*"            # one test
 
 # Native AOT smoke test
-dotnet publish tests/Tekium.Embedded.AotSmoke -c Release -o artifacts/aot
-./artifacts/aot/Tekium.Embedded.AotSmoke
+dotnet publish tests/TekiumDB.AotSmoke -c Release -o artifacts/aot
+./artifacts/aot/TekiumDB.AotSmoke
 
 # Build, tests and AOT on Linux, inside a container (requires Docker)
 scripts/test-linux.sh
@@ -34,22 +34,22 @@ There is **no CI yet**: changes are verified locally — `dotnet test -c Release
 
 ```
 src/
-  Tekium.Embedded.Core/          Engine and public API
-  Tekium.Embedded.Generators/    Source generator: tables, indexes, constraints and routines
-  Tekium.Embedded.Sql/           SQL, ADO.NET provider, C# routines and stored procedures
-  Tekium.Embedded.Linq/          Queries with C# predicates
-  Tekium.Embedded.Vectors/       HNSW vector search
-  Tekium.Embedded.EntityFrameworkCore/ Entity Framework Core provider
-  Tekium.Embedded.Caching/       IDistributedCache
-  Tekium.Embedded.DataProtection/ Data Protection key repository
-  Tekium.Embedded.HealthChecks/  Health check
-  Tekium.Embedded.Cli/           tkdb
+  TekiumDB.Core/          Engine and public API
+  TekiumDB.Generators/    Source generator: tables, indexes, constraints and routines
+  TekiumDB.Sql/           SQL, ADO.NET provider, C# routines and stored procedures
+  TekiumDB.Linq/          Queries with C# predicates
+  TekiumDB.Vectors/       HNSW vector search
+  TekiumDB.EntityFrameworkCore/ Entity Framework Core provider
+  TekiumDB.Caching/       IDistributedCache
+  TekiumDB.DataProtection/ Data Protection key repository
+  TekiumDB.HealthChecks/  Health check
+  TekiumDB.Cli/           tkdb
 tests/
-  Tekium.Embedded.Core.Tests/    Unit, property, crash and integration tests
-  Tekium.Embedded.Vectors.Tests/
-  Tekium.Embedded.CrashChild/    Child process killed at every point of the commit
-  Tekium.Embedded.AotSmoke/      Program published with Native AOT
-  Tekium.Embedded.Benchmarks/    BenchmarkDotNet and workload modes
+  TekiumDB.Core.Tests/    Unit, property, crash and integration tests
+  TekiumDB.Vectors.Tests/
+  TekiumDB.CrashChild/    Child process killed at every point of the commit
+  TekiumDB.AotSmoke/      Program published with Native AOT
+  TekiumDB.Benchmarks/    BenchmarkDotNet and workload modes
 docs/benchmarks/                 Measurements, with their conditions
 ```
 
@@ -139,8 +139,8 @@ A new type touches: `TkColumnType` (new number, never renumber), the row reader 
 ## Benchmarks
 
 ```bash
-dotnet run -c Release --project tests/Tekium.Embedded.Benchmarks -- --filter '*'     # BenchmarkDotNet
-dotnet run -c Release --project tests/Tekium.Embedded.Benchmarks -- range 10000000   # a workload mode
+dotnet run -c Release --project tests/TekiumDB.Benchmarks -- --filter '*'     # BenchmarkDotNet
+dotnet run -c Release --project tests/TekiumDB.Benchmarks -- range 10000000   # a workload mode
 ```
 
 Modes: `space`, `feed`, `vector`, `backup`, `uuid`, `range`, `routines`, `procedures`, `rewrite`, `json`, `bulk`. When measuring workloads that fill and empty the database, alternate variants with a warm-up round: the first to run comes out twice as slow. Results go in `docs/benchmarks/` with their conditions.

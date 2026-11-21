@@ -2,10 +2,10 @@
 
 # Vector Search
 
-Package: `Tekium.Embedded.Vectors`. A vector index stores vectors under a key and finds the closest ones to a query with an **HNSW** graph. The graph lives in the same file and changes in the same transaction as the rows.
+Package: `TekiumDB.Vectors`. A vector index stores vectors under a key and finds the closest ones to a query with an **HNSW** graph. The graph lives in the same file and changes in the same transaction as the rows.
 
 ```csharp
-using Tekium.Embedded.Vectors;
+using TekiumDB.Vectors;
 
 var embeddings = db.VectorIndex<Guid>("doc_embeddings", new VectorIndexOptions { Dimensions = 384 });
 

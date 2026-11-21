@@ -4,15 +4,15 @@
 
 ## Paquetes y capas
 
-Paquetes opcionales sobre un núcleo en capas. Las flechas son dependencias: el núcleo no referencia a ninguno de los paquetes de arriba, y no tiene dependencias NuGet en tiempo de ejecución.
+Paquetes opcionales sobre un núcleo en capas. Las flechas son dependencias: el núcleo no referencia a ninguno de los paquetes de arriba, y su única dependencia NuGet es `System.IO.Hashing`.
 
 ```
-Tekium.Embedded.Sql          Tekium.Embedded.Linq        Tekium.Embedded.Vectors
+TekiumDB.Sql          TekiumDB.Linq        TekiumDB.Vectors
 (SQL, ADO.NET, procedimientos) (predicados de C#)        (HNSW + cuantización)
          |                            |                            |
          v                            v                            v
 +-------------------------------------------------------------------------+
-| Tekium.Embedded.Core — sin dependencias nativas, compatible con AOT     |
+| TekiumDB.Core — sin dependencias nativas, compatible con AOT     |
 |  API pública         TekiumDb, Table<T>, transacciones, IAsyncEnumerable|
 |  Catálogo y tablas   esquemas, filas tipadas, planificador, restricciones|
 |  Índices             B+Tree, secundarios, zone maps, carga masiva       |
@@ -23,18 +23,18 @@ Tekium.Embedded.Sql          Tekium.Embedded.Linq        Tekium.Embedded.Vectors
 +-------------------------------------------------------------------------+
 ```
 
-`Tekium.Embedded.EntityFrameworkCore` se apoya en la API pública de ADO.NET de `Tekium.Embedded.Sql`; `Caching`, `DataProtection` y `HealthChecks`, en la API pública del núcleo. `Tekium.Embedded.Generators` (netstandard2.0) es el generador de código que carga el compilador.
+`TekiumDB.EntityFrameworkCore` se apoya en la API pública de ADO.NET de `TekiumDB.Sql`; `Caching`, `DataProtection` y `HealthChecks`, en la API pública del núcleo. `TekiumDB.Generators` (netstandard2.0) es el generador de código que carga el compilador.
 
 Dentro del núcleo, cada capa es un namespace con su propio vocabulario y un contrato interno, y ninguna conoce a la de arriba: el pager no sabe que hay un B+Tree; el B+Tree no sabe que sus páginas están cifradas.
 
 | Namespace | Contiene |
 | --- | --- |
-| `Tekium.Embedded.Storage` | Dispositivos (archivo, memoria), el pager, la caché de páginas, la free-list, la protección de páginas |
-| `Tekium.Embedded.Security` | El protector de páginas AES-GCM, Argon2id, BLAKE2b, el sobre de la clave |
-| `Tekium.Embedded.Transactions` | Transacciones de lectura MVCC |
-| `Tekium.Embedded.Indexing` | B+Tree, constructor de árboles, ordenación externa, ventanas de los zone maps, rangos de claves |
-| `Tekium.Embedded.Catalog` | Tablas, esquemas, definiciones de índices, restricciones, historial |
-| `Tekium.Embedded` | La API pública |
+| `TekiumDB.Storage` | Dispositivos (archivo, memoria), el pager, la caché de páginas, la free-list, la protección de páginas |
+| `TekiumDB.Security` | El protector de páginas AES-GCM, Argon2id, BLAKE2b, el sobre de la clave |
+| `TekiumDB.Transactions` | Transacciones de lectura MVCC |
+| `TekiumDB.Indexing` | B+Tree, constructor de árboles, ordenación externa, ventanas de los zone maps, rangos de claves |
+| `TekiumDB.Catalog` | Tablas, esquemas, definiciones de índices, restricciones, historial |
+| `TekiumDB` | La API pública |
 
 ## Decisiones clave
 
@@ -88,7 +88,7 @@ Además:
 
 ## El índice vectorial
 
-HNSW vive en `Tekium.Embedded.Vectors` y no tiene un tipo de página propio: los nodos, las listas de vecinos, las claves y (si está cuantizado) los vectores originales son cuatro B+Trees cuyas raíces van en una entrada del catálogo. Así hereda copy-on-write, snapshots, cifrado y el commit atómico sin código propio. El núcleo sólo sabe que hay *participantes del commit* (`ITkCommitParticipant`): el índice lleva su cabecera en memoria durante la transacción y la escribe al confirmar.
+HNSW vive en `TekiumDB.Vectors` y no tiene un tipo de página propio: los nodos, las listas de vecinos, las claves y (si está cuantizado) los vectores originales son cuatro B+Trees cuyas raíces van en una entrada del catálogo. Así hereda copy-on-write, snapshots, cifrado y el commit atómico sin código propio. El núcleo sólo sabe que hay *participantes del commit* (`ITkCommitParticipant`): el índice lleva su cabecera en memoria durante la transacción y la escribe al confirmar.
 
 ## Herramientas
 

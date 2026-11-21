@@ -4,15 +4,15 @@
 
 ## Packages and layers
 
-Optional packages over a layered core. Arrows are dependencies: the core references none of the packages above it, and has no run-time NuGet dependencies.
+Optional packages over a layered core. Arrows are dependencies: the core references none of the packages above it, and its only NuGet dependency is `System.IO.Hashing`.
 
 ```
-Tekium.Embedded.Sql          Tekium.Embedded.Linq        Tekium.Embedded.Vectors
+TekiumDB.Sql          TekiumDB.Linq        TekiumDB.Vectors
 (SQL, ADO.NET, procedures)   (C# predicates)             (HNSW + quantization)
          |                            |                            |
          v                            v                            v
 +-------------------------------------------------------------------------+
-| Tekium.Embedded.Core — no native dependencies, AOT compatible           |
+| TekiumDB.Core — no native dependencies, AOT compatible           |
 |  Public API          TekiumDb, Table<T>, transactions, IAsyncEnumerable |
 |  Catalog and tables  schemas, typed rows, planner, constraints          |
 |  Indexes             B+Tree, secondary, zone maps, bulk load            |
@@ -23,18 +23,18 @@ Tekium.Embedded.Sql          Tekium.Embedded.Linq        Tekium.Embedded.Vectors
 +-------------------------------------------------------------------------+
 ```
 
-`Tekium.Embedded.EntityFrameworkCore` sits on `Tekium.Embedded.Sql`'s public ADO.NET API; `Caching`, `DataProtection` and `HealthChecks` on the core's public API. `Tekium.Embedded.Generators` (netstandard2.0) is the source generator loaded by the compiler.
+`TekiumDB.EntityFrameworkCore` sits on `TekiumDB.Sql`'s public ADO.NET API; `Caching`, `DataProtection` and `HealthChecks` on the core's public API. `TekiumDB.Generators` (netstandard2.0) is the source generator loaded by the compiler.
 
 Inside the core, each layer is a namespace with its own vocabulary and an internal contract, and none knows about the one above it: the pager does not know there is a B+Tree; the B+Tree does not know its pages are encrypted.
 
 | Namespace | Holds |
 | --- | --- |
-| `Tekium.Embedded.Storage` | Devices (file, memory), the pager, page cache, free list, page protection |
-| `Tekium.Embedded.Security` | AES-GCM page protector, Argon2id, BLAKE2b, the key envelope |
-| `Tekium.Embedded.Transactions` | MVCC read transactions |
-| `Tekium.Embedded.Indexing` | B+Tree, tree builder, external sort, zone windows, key ranges |
-| `Tekium.Embedded.Catalog` | Tables, schemas, index definitions, constraints, history |
-| `Tekium.Embedded` | The public API |
+| `TekiumDB.Storage` | Devices (file, memory), the pager, page cache, free list, page protection |
+| `TekiumDB.Security` | AES-GCM page protector, Argon2id, BLAKE2b, the key envelope |
+| `TekiumDB.Transactions` | MVCC read transactions |
+| `TekiumDB.Indexing` | B+Tree, tree builder, external sort, zone windows, key ranges |
+| `TekiumDB.Catalog` | Tables, schemas, index definitions, constraints, history |
+| `TekiumDB` | The public API |
 
 ## Key decisions
 
@@ -88,7 +88,7 @@ On top of that:
 
 ## The vector index
 
-HNSW lives in `Tekium.Embedded.Vectors` and has no page type of its own: nodes, neighbour lists, keys and (if quantized) original vectors are four B+Trees whose roots live in one catalog entry. So it inherits copy-on-write, snapshots, encryption and the atomic commit with no code of its own. The core only knows that there are *commit participants* (`ITkCommitParticipant`): the index keeps its header in memory during the transaction and writes it at commit.
+HNSW lives in `TekiumDB.Vectors` and has no page type of its own: nodes, neighbour lists, keys and (if quantized) original vectors are four B+Trees whose roots live in one catalog entry. So it inherits copy-on-write, snapshots, encryption and the atomic commit with no code of its own. The core only knows that there are *commit participants* (`ITkCommitParticipant`): the index keeps its header in memory during the transaction and writes it at commit.
 
 ## Tools
 

@@ -38,7 +38,7 @@ For a closed file, use [`tkdb check`](tkdb-CLI) or `TkInspector.InspectAsync`.
 
 ## Metrics
 
-With `Diagnostics = true`, the database publishes counters through a `Meter` named `Tekium.Embedded` (`TekiumDb.MeterName`), readable by OpenTelemetry, `dotnet-counters` or any `MeterListener`:
+With `Diagnostics = true`, the database publishes counters through a `Meter` named `TekiumDB` (`TekiumDb.MeterName`), readable by OpenTelemetry, `dotnet-counters` or any `MeterListener`:
 
 | Instrument | What it says |
 | --- | --- |
@@ -50,7 +50,7 @@ With `Diagnostics = true`, the database publishes counters through a `Meter` nam
 Every measurement carries a `tekium.db` tag: the path of the file, `memory`, or `DiagnosticsName` if you set it, to tell several databases apart.
 
 ```bash
-dotnet-counters monitor --process-id <pid> --counters Tekium.Embedded
+dotnet-counters monitor --process-id <pid> --counters TekiumDB
 ```
 
 Without the option no `Meter` is created and nothing is counted or timed: measured, a point read takes the same time ([measurements](https://github.com/mchinchilla/TekiumDB/blob/main/docs/benchmarks/fase-10.4.md)).

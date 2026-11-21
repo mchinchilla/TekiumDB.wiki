@@ -6,16 +6,16 @@ Tres paquetes pequeños, cada uno sólo con la dependencia a la que se adapta. E
 
 ```csharp
 await using var db = await TekiumDb.OpenAsync(new DbOptions { Path = "app.tkdb", Password = password.AsMemory() });
-var keys = await TkXmlRepository.CreateAsync(db);                       // Tekium.Embedded.DataProtection
+var keys = await TkXmlRepository.CreateAsync(db);                       // TekiumDB.DataProtection
 
-builder.Services.AddTekiumDistributedCache(_ => db);                    // Tekium.Embedded.Caching
+builder.Services.AddTekiumDistributedCache(_ => db);                    // TekiumDB.Caching
 builder.Services.AddDataProtection().PersistKeysToTekiumDb(keys);
-builder.Services.AddHealthChecks().AddTekiumDb(_ => db);                // Tekium.Embedded.HealthChecks
+builder.Services.AddHealthChecks().AddTekiumDb(_ => db);                // TekiumDB.HealthChecks
 ```
 
 La base se abre **una vez** y se comparte: varios adaptadores y las tablas propias de la aplicación pueden vivir en el mismo archivo.
 
-## Caché distribuida: `Tekium.Embedded.Caching`
+## Caché distribuida: `TekiumDB.Caching`
 
 `TkDistributedCache` es un `IDistributedCache` que sobrevive a los reinicios, sin servidor. Vencimiento absoluto y deslizante.
 
@@ -39,7 +39,7 @@ Conviene saber:
 - Cada `SetAsync` es un commit durable.
 - Una entrada vencida nunca se devuelve, se haya borrado ya o no.
 
-## Claves de Data Protection: `Tekium.Embedded.DataProtection`
+## Claves de Data Protection: `TekiumDB.DataProtection`
 
 `TkXmlRepository` guarda el anillo de claves de Data Protection de ASP.NET Core en la base: cifrado en reposo si la base lo está.
 
@@ -56,7 +56,7 @@ La interfaz `IXmlRepository` de Data Protection es síncrona. En vez de bloquear
 > [!WARNING]
 > Si el proceso muere en los milisegundos que pasan entre que se crea una clave nueva y que se escribe, esa clave se pierde (Data Protection crea otra). Esa ventana fue una decisión de diseño explícita. `FlushAsync` espera las escrituras pendientes e informa si alguna falló.
 
-## Health checks: `Tekium.Embedded.HealthChecks`
+## Health checks: `TekiumDB.HealthChecks`
 
 ```csharp
 builder.Services.AddHealthChecks()

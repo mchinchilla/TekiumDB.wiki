@@ -62,7 +62,7 @@ All measurement documents: [`docs/benchmarks/`](https://github.com/mchinchilla/T
 ## Reproducing
 
 ```bash
-dotnet run -c Release --project tests/Tekium.Embedded.Benchmarks -- --filter '*'
+dotnet run -c Release --project tests/TekiumDB.Benchmarks -- --filter '*'
 ```
 
-Individual workloads have their own modes: `space`, `feed`, `vector 1000000 128`, `backup 1000000`, `uuid 1000000`, `range 10000000`, `routines 1000000`, `procedures 10000`, `rewrite 1000000`, `json 100000`, `bulk bulk 10000000` — for example `dotnet run -c Release --project tests/Tekium.Embedded.Benchmarks -- range 10000000`.
+Individual workloads have their own modes: `space`, `feed`, `vector 1000000 128`, `backup 1000000`, `uuid 1000000`, `range 10000000`, `routines 1000000`, `procedures 10000`, `rewrite 1000000`, `json 100000`, `bulk bulk 10000000` — for example `dotnet run -c Release --project tests/TekiumDB.Benchmarks -- range 10000000`.

@@ -6,16 +6,16 @@ Three small packages, each with only the dependency it adapts to. The core gains
 
 ```csharp
 await using var db = await TekiumDb.OpenAsync(new DbOptions { Path = "app.tkdb", Password = password.AsMemory() });
-var keys = await TkXmlRepository.CreateAsync(db);                       // Tekium.Embedded.DataProtection
+var keys = await TkXmlRepository.CreateAsync(db);                       // TekiumDB.DataProtection
 
-builder.Services.AddTekiumDistributedCache(_ => db);                    // Tekium.Embedded.Caching
+builder.Services.AddTekiumDistributedCache(_ => db);                    // TekiumDB.Caching
 builder.Services.AddDataProtection().PersistKeysToTekiumDb(keys);
-builder.Services.AddHealthChecks().AddTekiumDb(_ => db);                // Tekium.Embedded.HealthChecks
+builder.Services.AddHealthChecks().AddTekiumDb(_ => db);                // TekiumDB.HealthChecks
 ```
 
 Open the database **once** and share it: several adapters and the application's own tables can live in the same file.
 
-## Distributed cache — `Tekium.Embedded.Caching`
+## Distributed cache — `TekiumDB.Caching`
 
 `TkDistributedCache` is an `IDistributedCache` that survives restarts, with no server. Absolute and sliding expiration.
 
@@ -39,7 +39,7 @@ Worth knowing:
 - Every `SetAsync` is a durable commit.
 - An expired entry is never returned, whether or not it has been deleted yet.
 
-## Data Protection keys — `Tekium.Embedded.DataProtection`
+## Data Protection keys — `TekiumDB.DataProtection`
 
 `TkXmlRepository` keeps the ASP.NET Core Data Protection key ring in the database: encrypted at rest if the database is.
 
@@ -56,7 +56,7 @@ Data Protection's `IXmlRepository` interface is synchronous. Instead of blocking
 > [!WARNING]
 > If the process dies in the milliseconds between a new key being created and being written, that key is lost (Data Protection creates another). This window was an explicit design decision. `FlushAsync` waits for pending writes and reports one that failed.
 
-## Health checks — `Tekium.Embedded.HealthChecks`
+## Health checks — `TekiumDB.HealthChecks`
 
 ```csharp
 builder.Services.AddHealthChecks()

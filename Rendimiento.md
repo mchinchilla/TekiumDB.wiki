@@ -62,7 +62,7 @@ Todas las mediciones: [`docs/benchmarks/`](https://github.com/mchinchilla/Tekium
 ## Reproducir
 
 ```bash
-dotnet run -c Release --project tests/Tekium.Embedded.Benchmarks -- --filter '*'
+dotnet run -c Release --project tests/TekiumDB.Benchmarks -- --filter '*'
 ```
 
-Cada carga tiene su propio modo: `space`, `feed`, `vector 1000000 128`, `backup 1000000`, `uuid 1000000`, `range 10000000`, `routines 1000000`, `procedures 10000`, `rewrite 1000000`, `json 100000`, `bulk bulk 10000000`; por ejemplo `dotnet run -c Release --project tests/Tekium.Embedded.Benchmarks -- range 10000000`.
+Cada carga tiene su propio modo: `space`, `feed`, `vector 1000000 128`, `backup 1000000`, `uuid 1000000`, `range 10000000`, `routines 1000000`, `procedures 10000`, `rewrite 1000000`, `json 100000`, `bulk bulk 10000000`; por ejemplo `dotnet run -c Release --project tests/TekiumDB.Benchmarks -- range 10000000`.

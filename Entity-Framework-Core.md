@@ -2,7 +2,7 @@
 
 # Entity Framework Core
 
-Package: `Tekium.Embedded.EntityFrameworkCore`. An existing model works without rewriting the application, as long as it uses the **asynchronous** API. It talks to the database through the public API of the [ADO.NET provider](SQL-and-ADO.NET).
+Package: `TekiumDB.EntityFrameworkCore`. An existing model works without rewriting the application, as long as it uses the **asynchronous** API. It talks to the database through the public API of the [ADO.NET provider](SQL-and-ADO.NET).
 
 ```csharp
 public sealed class Shop(DbContextOptions<Shop> options) : DbContext(options)

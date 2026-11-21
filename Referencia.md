@@ -24,7 +24,7 @@
 | `CompressionLevel` | `3` | Nivel de Zstandard: más alto es más chico y más lento |
 | `CacheSizeMb` | `256` | Memoria que puede usar la caché de páginas, en MiB |
 | `ChangeRetention` | `0` | Commits pasados que siguen siendo legibles, para el [change feed y el viaje en el tiempo](Change-feed-y-viaje-en-el-tiempo). Cero no conserva ninguno |
-| `Diagnostics` | `false` | Publica [contadores](Operacion#métricas) por el meter `Tekium.Embedded` |
+| `Diagnostics` | `false` | Publica [contadores](Operacion#métricas) por el meter `TekiumDB` |
 | `DiagnosticsName` | la ruta o `memory` | El valor de la etiqueta `tekium.db` en cada contador |
 | `AllowStoredProcedures` | `false` | Permite crear y correr [procedimientos almacenados](Rutinas-y-procedimientos-almacenados#procedimientos-almacenados-pltk) |
 | `ProcedureInstructionLimit` | `10_000_000` | Instrucciones que puede ejecutar una llamada, contando los procedimientos que llama |
@@ -46,7 +46,7 @@
 | `LastTransactionId` | El id del último commit |
 | `IsEncrypted`, `IsCompressed` | Cómo se creó el archivo |
 | `IsOpen`, `AcceptsWrites` | Estado, sin E/S |
-| `MeterName` | `"Tekium.Embedded"` |
+| `MeterName` | `"TekiumDB"` |
 | `DisposeAsync()` | Cierra el archivo |
 
 Métodos de extensión de otros paquetes: `VectorIndex<TKey>(name, options)` (Vectors), `UseRoutines(routines)` (Sql).

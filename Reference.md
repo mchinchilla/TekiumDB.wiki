@@ -24,7 +24,7 @@
 | `CompressionLevel` | `3` | Zstandard level: higher is smaller and slower |
 | `CacheSizeMb` | `256` | Memory the page cache may use, in MiB |
 | `ChangeRetention` | `0` | Past commits that stay readable, for the [change feed and time travel](Change-Feed-and-Time-Travel). Zero keeps none |
-| `Diagnostics` | `false` | Publish [counters](Operations#metrics) through the `Tekium.Embedded` meter |
+| `Diagnostics` | `false` | Publish [counters](Operations#metrics) through the `TekiumDB` meter |
 | `DiagnosticsName` | path or `memory` | The value of the `tekium.db` tag on every counter |
 | `AllowStoredProcedures` | `false` | Allow creating and running [stored procedures](Routines-and-Stored-Procedures#stored-procedures-pltk) |
 | `ProcedureInstructionLimit` | `10_000_000` | Instructions one call may execute, counting the procedures it calls |
@@ -46,7 +46,7 @@
 | `LastTransactionId` | The id of the last commit |
 | `IsEncrypted`, `IsCompressed` | How the file was created |
 | `IsOpen`, `AcceptsWrites` | Health, with no I/O |
-| `MeterName` | `"Tekium.Embedded"` |
+| `MeterName` | `"TekiumDB"` |
 | `DisposeAsync()` | Closes the file |
 
 Extension methods from other packages: `VectorIndex<TKey>(name, options)` (Vectors), `UseRoutines(routines)` (Sql).

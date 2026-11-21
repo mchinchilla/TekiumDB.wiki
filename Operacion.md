@@ -38,7 +38,7 @@ Para un archivo cerrado, [`tkdb check`](CLI-tkdb) o `TkInspector.InspectAsync`.
 
 ## Métricas
 
-Con `Diagnostics = true`, la base publica contadores por un `Meter` llamado `Tekium.Embedded` (`TekiumDb.MeterName`), que lee OpenTelemetry, `dotnet-counters` o cualquier `MeterListener`:
+Con `Diagnostics = true`, la base publica contadores por un `Meter` llamado `TekiumDB` (`TekiumDb.MeterName`), que lee OpenTelemetry, `dotnet-counters` o cualquier `MeterListener`:
 
 | Instrumento | Qué dice |
 | --- | --- |
@@ -50,7 +50,7 @@ Con `Diagnostics = true`, la base publica contadores por un `Meter` llamado `Tek
 Cada medición lleva una etiqueta `tekium.db`: la ruta del archivo, `memory`, o `DiagnosticsName` si se define, para distinguir varias bases.
 
 ```bash
-dotnet-counters monitor --process-id <pid> --counters Tekium.Embedded
+dotnet-counters monitor --process-id <pid> --counters TekiumDB
 ```
 
 Sin la opción no se crea ningún `Meter` y no se cuenta ni se mide el tiempo de nada: medido, una lectura puntual tarda lo mismo ([mediciones](https://github.com/mchinchilla/TekiumDB/blob/main/docs/benchmarks/fase-10.4.md)).

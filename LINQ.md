@@ -2,12 +2,12 @@
 
 # LINQ
 
-Package: `Tekium.Embedded.Linq`.
+Package: `TekiumDB.Linq`.
 
 The predicate's expression tree is read and turned into the same `TkFilter` you would write by hand with `T.Fields` (see [Indexes and Queries](Indexes-and-Queries)). Nothing is compiled at run time (`Expression.Compile` is banned in the whole codebase) and fields are reached through generated code, so it works under Native AOT.
 
 ```csharp
-using Tekium.Embedded.Linq;
+using TekiumDB.Linq;
 
 var recent = await orders
     .Where(o => o.Customer == customer && o.CreatedAt >= since && !o.Deleted)

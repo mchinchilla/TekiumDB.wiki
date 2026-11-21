@@ -2,11 +2,11 @@
 
 # SQL y ADO.NET
 
-Paquete: `Tekium.Embedded.Sql`. Un proveedor ADO.NET (`TkConnection`, `TkCommand`, `TkDataReader`, `TkParameter`, `TkDbTransaction`) que Dapper usa sin adaptador.
+Paquete: `TekiumDB.Sql`. Un proveedor ADO.NET (`TkConnection`, `TkCommand`, `TkDataReader`, `TkParameter`, `TkDbTransaction`) que Dapper usa sin adaptador.
 
 ```csharp
 using Dapper;
-using Tekium.Embedded.Sql;
+using TekiumDB.Sql;
 
 await using var connection = new TkConnection("Data Source=app.tkdb;Password=…");
 await connection.OpenAsync();

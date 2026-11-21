@@ -7,7 +7,7 @@
 Todavía no se publica como herramienta de .NET. Se corre desde el repositorio:
 
 ```bash
-dotnet run --project src/Tekium.Embedded.Cli -- check app.tkdb
+dotnet run --project src/TekiumDB.Cli -- check app.tkdb
 ```
 
 ## Comandos

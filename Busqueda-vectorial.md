@@ -2,10 +2,10 @@
 
 # Búsqueda vectorial
 
-Paquete: `Tekium.Embedded.Vectors`. Un índice vectorial guarda vectores bajo una clave y encuentra los más cercanos a una consulta con un grafo **HNSW**. El grafo vive en el mismo archivo y cambia en la misma transacción que las filas.
+Paquete: `TekiumDB.Vectors`. Un índice vectorial guarda vectores bajo una clave y encuentra los más cercanos a una consulta con un grafo **HNSW**. El grafo vive en el mismo archivo y cambia en la misma transacción que las filas.
 
 ```csharp
-using Tekium.Embedded.Vectors;
+using TekiumDB.Vectors;
 
 var embeddings = db.VectorIndex<Guid>("doc_embeddings", new VectorIndexOptions { Dimensions = 384 });
 
